@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Utenti - Centro Monitoraggio Dispositivi</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i data-lucide="activity"></i>
+        </div>
+        <div>
+          <strong>Centro Monitoraggio</strong>
+          <small>Dispositivi</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="./index.html" class="sidebar-link">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="./users.html" class="sidebar-link active">
+          <i data-lucide="users"></i>
+          <span>Utenti</span>
+        </a>
+
+        <a href="./devices.html" class="sidebar-link">
+          <i data-lucide="smartphone"></i>
+          <span>Dispositivi</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-box">
+        <i data-lucide="user-cog"></i>
+        <p>Consulta i profili e i dispositivi associati in una sola pagina.</p>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <div class="container">
+        <header class="header">
+          <h1>Utenti</h1>
+          <p>Gestione degli utenti registrati nel Centro Monitoraggio Dispositivi</p>
+        </header>
+
+        <main>
+          <section class="page-intro">
+            <div class="page-intro-card">
+              <span class="intro-badge">Area utenti</span>
+              <h2>Gestisci, modifica e consulta i profili registrati</h2>
+              <p>
+                Da questa sezione puoi inserire nuovi utenti, aggiornare i dati esistenti
+                e vedere subito i dispositivi associati a ciascun profilo.
+              </p>
+            </div>
+
+            <div class="page-side-actions">
+              <a href="./index.html" class="action-shortcut">
+                <i data-lucide="house"></i>
+                <span>Dashboard</span>
+              </a>
+              <a href="./devices.html" class="action-shortcut">
+                <i data-lucide="smartphone"></i>
+                <span>Vai ai dispositivi</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="page-stats">
+            <a href="#user-form-section" class="stat-tile stat-link">
+              <span><i data-lucide="square-pen"></i></span>
+              <strong>Creazione</strong>
+              <small>Inserisci nuovi utenti</small>
+            </a>
+
+            <a href="#users-list-section" class="stat-tile stat-link">
+              <span><i data-lucide="file-pen-line"></i></span>
+              <strong>Modifica</strong>
+              <small>Aggiorna dati esistenti</small>
+            </a>
+
+            <a href="#users-list-section" class="stat-tile stat-link">
+              <span><i data-lucide="link"></i></span>
+              <strong>Associazioni</strong>
+              <small>Controlla i device collegati</small>
+            </a>
+          </section>
+
+          <section class="dashboard-layout">
+            <div class="dashboard-column left-column">
+              <div class="card dashboard-panel" id="user-form-section">
+                <div class="panel-top">
+                  <div>
+                    <span class="section-badge">Form utente</span>
+                    <h2 id="user-form-title">Crea utente</h2>
+                  </div>
+                </div>
+
+                <form id="user-form">
+                  <input type="hidden" id="userId">
+
+                  <div class="form-block">
+                    <label for="fullname">Nome completo</label>
+                    <input type="text" id="fullname" required>
+                  </div>
+
+                  <div class="form-block">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                  </div>
+
+                  <div class="form-button-row">
+                    <button type="submit" id="user-submit-btn">Salva utente</button>
+                    <button type="button" id="cancel-user-edit">Annulla modifica</button>
+                  </div>
+                </form>
+
+                <p id="user-message"></p>
+              </div>
+
+              <div class="card dashboard-panel info-panel">
+                <span class="section-badge">Suggerimenti</span>
+                <h3>Azioni utili</h3>
+                <ul class="details-list">
+                  <li>Compila nome completo e username.</li>
+                  <li>Usa “Modifica” per aggiornare un utente già creato.</li>
+                  <li>Controlla in basso i dispositivi associati a ogni utente.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="dashboard-column right-column">
+              <div class="card dashboard-panel" id="users-list-section">
+                <div class="panel-headline">
+                  <div>
+                    <span class="section-badge">Elenco utenti</span>
+                    <h2>Utenti registrati</h2>
+                    <p>Ogni scheda mostra anche i device associati.</p>
+                  </div>
+
+                  <button id="reload-users">Aggiorna</button>
+                </div>
+
+                <div class="toolbar-box">
+                  <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="user-search" placeholder="Cerca per nome o username">
+                  </div>
+                </div>
+
+                <div id="users-list">
+                  <p>Nessun utente caricato.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/users.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dispositivi - Centro Monitoraggio Dispositivi</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i data-lucide="activity"></i>
+        </div>
+        <div>
+          <strong>Centro Monitoraggio</strong>
+          <small>Dispositivi</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="./index.html" class="sidebar-link">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="./users.html" class="sidebar-link">
+          <i data-lucide="users"></i>
+          <span>Utenti</span>
+        </a>
+
+        <a href="./devices.html" class="sidebar-link active">
+          <i data-lucide="smartphone"></i>
+          <span>Dispositivi</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-box">
+        <i data-lucide="cpu"></i>
+        <p>Controlla i dispositivi associati agli utenti e aggiorna rapidamente i dati.</p>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <div class="container">
+        <header class="header">
+          <h1>Dispositivi</h1>
+          <p>Gestione dei dispositivi associati agli utenti</p>
+        </header>
+
+        <main>
+          <section class="page-intro">
+            <div class="page-intro-card">
+              <span class="intro-badge">Area dispositivi</span>
+              <h2>Inserisci, modifica e collega i device agli utenti</h2>
+              <p>
+                In questa sezione puoi registrare nuovi dispositivi, aggiornarne i dati
+                e controllare rapidamente il proprietario associato.
+              </p>
+            </div>
+
+            <div class="page-side-actions">
+              <a href="./index.html" class="action-shortcut">
+                <i data-lucide="house"></i>
+                <span>Dashboard</span>
+              </a>
+              <a href="./users.html" class="action-shortcut">
+                <i data-lucide="users"></i>
+                <span>Vai agli utenti</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="page-stats">
+            <a href="#device-form-section" class="stat-tile stat-link">
+              <span><i data-lucide="plus"></i></span>
+              <strong>Nuovo device</strong>
+              <small>Inserimento rapido</small>
+            </a>
+
+            <a href="#devices-list-section" class="stat-tile stat-link">
+              <span><i data-lucide="settings-2"></i></span>
+              <strong>Aggiornamento</strong>
+              <small>Modifica dei dati</small>
+            </a>
+
+            <a href="#devices-list-section" class="stat-tile stat-link">
+              <span><i data-lucide="user-round"></i></span>
+              <strong>Owner</strong>
+              <small>Collegamento a un utente</small>
+            </a>
+          </section>
+
+          <section class="dashboard-layout">
+            <div class="dashboard-column left-column">
+              <div class="card dashboard-panel" id="device-form-section">
+                <div class="panel-top">
+                  <div>
+                    <span class="section-badge">Form device</span>
+                    <h2 id="device-form-title">Crea dispositivo</h2>
+                  </div>
+                </div>
+
+                <form id="device-form">
+                  <input type="hidden" id="deviceId">
+
+                  <div class="form-block">
+                    <label for="ownerId">Utente proprietario</label>
+                    <select id="ownerId" required>
+                      <option value="">Seleziona utente</option>
+                    </select>
+                  </div>
+
+                  <div class="form-block">
+                    <label for="deviceName">Nome dispositivo</label>
+                    <input type="text" id="deviceName" required>
+                  </div>
+
+                  <div class="form-block">
+                    <label for="deviceCode">Codice</label>
+                    <input type="text" id="deviceCode" required>
+                  </div>
+
+                  <div class="form-block">
+                    <label for="deviceType">Tipo</label>
+                    <select id="deviceType" required>
+                      <option value="">Seleziona tipo</option>
+                      <option value="SMARTWATCH">SMARTWATCH</option>
+                      <option value="SENSORE">SENSORE</option>
+                      <option value="HOLTER">HOLTER</option>
+                      <option value="ALTRO">ALTRO</option>
+                    </select>
+                  </div>
+
+                  <div class="form-button-row">
+                    <button type="submit" id="device-submit-btn">Salva dispositivo</button>
+                    <button type="button" id="cancel-device-edit">Annulla modifica</button>
+                  </div>
+                </form>
+
+                <p id="device-message"></p>
+              </div>
+
+              <div class="card dashboard-panel info-panel">
+                <span class="section-badge">Suggerimenti</span>
+                <h3>Indicazioni rapide</h3>
+                <ul class="details-list">
+                  <li>Seleziona prima l’utente proprietario.</li>
+                  <li>Inserisci nome, codice e tipo del dispositivo.</li>
+                  <li>Usa la lista a destra per modificare i device esistenti.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="dashboard-column right-column">
+              <div class="card dashboard-panel" id="devices-list-section">
+                <div class="panel-headline">
+                  <div>
+                    <span class="section-badge">Elenco dispositivi</span>
+                    <h2>Device registrati</h2>
+                    <p>Visualizza i dispositivi e il loro proprietario.</p>
+                  </div>
+
+                  <button id="reload-devices">Aggiorna</button>
+                </div>
+
+                <div class="toolbar-box">
+                  <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="device-search" placeholder="Cerca per nome, codice o owner">
+                  </div>
+
+                  <div class="filter-chips">
+                    <button type="button" class="filter-chip active" data-device-filter="ALL">Tutti</button>
+                    <button type="button" class="filter-chip" data-device-filter="SMARTWATCH">Smartwatch</button>
+                    <button type="button" class="filter-chip" data-device-filter="SENSORE">Sensore</button>
+                    <button type="button" class="filter-chip" data-device-filter="HOLTER">Holter</button>
+                    <button type="button" class="filter-chip" data-device-filter="ALTRO">Altro</button>
+                  </div>
+                </div>
+
+                <div id="devices-list">
+                  <p>Nessun dispositivo caricato.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/devices.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>

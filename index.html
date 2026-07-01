@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro Monitoraggio Dispositivi</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i data-lucide="activity"></i>
+        </div>
+        <div>
+          <strong>Centro Monitoraggio</strong>
+          <small>Dispositivi</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="./index.html" class="sidebar-link active">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="./users.html" class="sidebar-link">
+          <i data-lucide="users"></i>
+          <span>Utenti</span>
+        </a>
+
+        <a href="./devices.html" class="sidebar-link">
+          <i data-lucide="smartphone"></i>
+          <span>Dispositivi</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-box">
+        <i data-lucide="shield-plus"></i>
+        <p>Gestione ordinata di utenti e dispositivi in un’unica interfaccia.</p>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <div class="container">
+        <header class="header">
+          <h1>Centro Monitoraggio Dispositivi</h1>
+          <p>Pannello per la gestione di utenti e dispositivi</p>
+        </header>
+
+        <main>
+          <section class="dashboard-hero">
+            <div class="hero-left">
+              <span class="badge-top">Dashboard sanitaria</span>
+              <h2>Controlla il sistema da un unico punto</h2>
+              <p>
+                Un’interfaccia più completa per navigare rapidamente tra utenti,
+                dispositivi e attività principali del progetto.
+              </p>
+
+              <div class="hero-actions">
+                <a href="./users.html" class="dashboard-btn primary-btn">
+                  <i data-lucide="user-round"></i>
+                  <span>Vai agli utenti</span>
+                </a>
+
+                <a href="./devices.html" class="dashboard-btn secondary-btn">
+                  <i data-lucide="tablet-smartphone"></i>
+                  <span>Vai ai dispositivi</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="mini-box">
+                <span class="mini-icon"><i data-lucide="heart-pulse"></i></span>
+                <div>
+                  <strong>Area sanitaria</strong>
+                  <p>Gestione centralizzata</p>
+                </div>
+              </div>
+
+              <div class="mini-box">
+                <span class="mini-icon"><i data-lucide="radio"></i></span>
+                <div>
+                  <strong>Monitoraggio</strong>
+                  <p>Utenti e device collegati</p>
+                </div>
+              </div>
+
+              <div class="mini-box">
+                <span class="mini-icon"><i data-lucide="folders"></i></span>
+                <div>
+                  <strong>Organizzazione</strong>
+                  <p>Frontend più intuitivo</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="charts-row">
+            <div class="chart-widget-mini">
+              <h3>Dispositivi per tipo</h3>
+              <div class="chart-box-mini">
+                <canvas id="devices-type-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-widget-mini">
+              <h3>Distribuzione device</h3>
+              <div class="chart-box-mini">
+                <canvas id="devices-pie-chart"></canvas>
+              </div>
+            </div>
+          </section>
+
+          <section class="counter-grid">
+            <div class="counter-card">
+              <div class="counter-icon"><i data-lucide="users"></i></div>
+              <div>
+                <p>Utenti registrati</p>
+                <h3 id="users-count">--</h3>
+              </div>
+            </div>
+
+            <div class="counter-card">
+              <div class="counter-icon"><i data-lucide="smartphone"></i></div>
+              <div>
+                <p>Dispositivi registrati</p>
+                <h3 id="devices-count">--</h3>
+              </div>
+            </div>
+
+            <div class="counter-card">
+              <div class="counter-icon"><i data-lucide="link"></i></div>
+              <div>
+                <p>Sezioni principali</p>
+                <h3>2</h3>
+              </div>
+            </div>
+          </section>
+
+          <section class="quick-overview">
+            <div class="overview-card soft-blue">
+              <div class="overview-top">
+                <span class="overview-icon"><i data-lucide="users"></i></span>
+                <span class="overview-label">Sezione</span>
+              </div>
+              <h3>Utenti</h3>
+              <p>Visualizza utenti, modificali e controlla i dispositivi associati.</p>
+              <a href="./users.html" class="card-link">Apri pagina utenti →</a>
+            </div>
+
+            <div class="overview-card soft-pink">
+              <div class="overview-top">
+                <span class="overview-icon"><i data-lucide="smartphone"></i></span>
+                <span class="overview-label">Sezione</span>
+              </div>
+              <h3>Dispositivi</h3>
+              <p>Gestisci i device registrati, aggiorna i dati e collega ogni device a un utente.</p>
+              <a href="./devices.html" class="card-link">Apri pagina dispositivi →</a>
+            </div>
+
+            <div class="overview-card soft-neutral">
+              <div class="overview-top">
+                <span class="overview-icon"><i data-lucide="zap"></i></span>
+                <span class="overview-label">Azioni rapide</span>
+              </div>
+              <h3>Operazioni</h3>
+              <p>Accedi velocemente alle aree principali e tieni il progetto più ordinato.</p>
+              <div class="mini-links">
+                <a href="./users.html#user-form-section">+ Nuovo utente</a>
+                <a href="./devices.html#device-form-section">+ Nuovo dispositivo</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="details-panel">
+            <div class="details-card">
+              <h3>Funzioni disponibili</h3>
+              <ul class="details-list">
+                <li>✔ Inserimento utenti</li>
+                <li>✔ Modifica utenti</li>
+                <li>✔ Inserimento dispositivi</li>
+                <li>✔ Modifica dispositivi</li>
+                <li>✔ Visualizzazione device associati agli utenti</li>
+              </ul>
+            </div>
+
+            <div class="details-card">
+              <h3>Navigazione rapida</h3>
+              <div class="action-grid">
+                <a href="./users.html" class="action-tile">
+                  <span><i data-lucide="user-round"></i></span>
+                  <strong>Utenti</strong>
+                  <small>Apri la gestione utenti</small>
+                </a>
+
+                <a href="./devices.html" class="action-tile">
+                  <span><i data-lucide="tablet-smartphone"></i></span>
+                  <strong>Dispositivi</strong>
+                  <small>Apri la gestione device</small>
+                </a>
+
+                <a href="./users.html#users-list-section" class="action-tile">
+                  <span><i data-lucide="square-pen"></i></span>
+                  <strong>Modifica dati</strong>
+                  <small>Aggiorna utenti e collegamenti</small>
+                </a>
+
+                <a href="./devices.html#devices-list-section" class="action-tile">
+                  <span><i data-lucide="link"></i></span>
+                  <strong>Associazioni</strong>
+                  <small>Controlla owner e dispositivi</small>
+                </a>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>
